@@ -70,3 +70,21 @@ O front-end está pronto (`PaymentGateway` → `HttpPaymentGateway` → `POST /a
 2. Implementar o adaptador em `src/app/api/payments/route.ts` (hoje responde 501 e a tela mostra "pagamento ainda não configurado").
 3. Criar um webhook de confirmação e um backend/banco para atualizar **arrecadado** e **números vendidos** — hoje esses valores não mudam após uma contribuição.
 4. Para reserva de números sem conflito entre pessoas, é necessário backend (ver recomendação de Redis/fila).
+
+
+## Módulo Bingo — reservas compartilhadas
+
+O módulo `/bingo` foi ampliado com cadastro (`/bingo/novo`), catálogo e grade por sessão. A disponibilidade é consultada periodicamente pela API, e a reserva em lote é feita por uma função PostgreSQL transacional. A constraint `UNIQUE (bingo_id, card_number)` impede que o mesmo cartão seja gravado duas vezes, mesmo em requisições simultâneas.
+
+### Configuração obrigatória para ativar o Bingo compartilhado
+1. Crie um projeto Supabase (PostgreSQL).
+2. Execute `supabase/bingo-schema.sql` no SQL Editor do projeto.
+3. Copie a Project URL para `SUPABASE_URL` e a chave `service_role` para `SUPABASE_SERVICE_ROLE_KEY` em `.env.local`. **A service role key é secreta e nunca deve receber prefixo `NEXT_PUBLIC_`.**
+4. Reinicie o Next.js. Sem essas variáveis, as rotas do Bingo respondem com HTTP 503 — não há fallback local que simule disponibilidade compartilhada.
+
+### Estados e limites conhecidos
+- A grade distingue cartões livres, selecionados localmente, ocupados por terceiros e reservas do próprio participante.
+- O botão de confirmação cria uma reserva `reserved` persistente; não significa que houve pagamento. O schema prevê `confirmed`, `paid` e `expired` para integração posterior.
+- A reserva não expira automaticamente nesta versão; portanto, uma reserva só deve ser liberada por uma rotina administrativa segura que atualize seu status para `expired`.
+- A atualização da grade ocorre por consulta periódica (3 segundos nos detalhes; 5 segundos no catálogo), não por WebSocket.
+- Este repositório não possui autenticação de usuários nem controle de permissões administrativas. O token de participante é um identificador de navegador, não prova de identidade. Antes de publicar, proteja a criação de bingos e a gestão/liberação de reservas com autenticação e autorização no servidor, e implemente webhook do provedor de pagamento para marcar cartões como `paid`.

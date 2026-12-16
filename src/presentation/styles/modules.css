@@ -119,3 +119,51 @@ textarea.field-control{resize:vertical;min-height:74px}
   .toast-region{right:16px;bottom:16px}
   .campaign-card img{width:76px;height:76px}
 }
+
+
+/* ---------- Bingo funcional ---------- */
+.bingo-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bingo-list-card{padding:0;overflow:hidden;display:grid;grid-template-columns:180px minmax(0,1fr)}
+.bingo-cover{width:100%;height:100%;min-height:240px;object-fit:cover;background:#eaf1f5}
+.bingo-list-content{padding:17px;display:flex;flex-direction:column;min-width:0}
+.bingo-list-content h3{font-size:16px;color:var(--c-navy);margin:12px 0 5px}
+.bingo-list-content>p{font-size:10px;line-height:1.55;color:var(--c-muted);margin:0 0 12px}
+.bingo-status{font-size:8px;padding:4px 7px;border-radius:20px;background:#fef3f2;color:#b42318}
+.bingo-status.open{background:#eff5e6;color:#527d1d}
+.bingo-facts{display:grid;gap:7px;margin:auto 0 10px}
+.bingo-facts span{display:flex;align-items:center;gap:6px;color:var(--c-muted);font-size:9px}
+.bingo-facts svg{color:var(--c-blue)}
+.bingo-detail-banner{display:grid;grid-template-columns:240px 1fr;gap:22px;background:#fff;border:1px solid var(--c-line);border-radius:10px;overflow:hidden;margin-bottom:15px}
+.bingo-detail-banner>img{width:100%;height:210px;object-fit:cover;background:#eaf1f5}
+.bingo-detail-banner>div{padding:22px 20px 18px 0}
+.bingo-detail-banner h1{font-size:24px;color:var(--c-navy);margin:6px 0}
+.bingo-detail-banner p{font-size:11px;line-height:1.6;color:var(--c-muted);margin:0 0 10px}
+.bingo-detail-banner b{display:block;color:var(--c-green);font-size:16px}
+.bingo-detail-banner small{display:flex;align-items:center;gap:6px;color:var(--c-muted);font-size:9px;margin-top:8px}
+.bingo-live-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.bingo-live-stats>div{background:#fff;border:1px solid var(--c-line);border-radius:8px;padding:12px 15px}
+.bingo-live-stats b,.bingo-live-stats span{display:block}
+.bingo-live-stats b{font-size:20px;color:var(--c-navy)}
+.bingo-live-stats span{font-size:9px;color:var(--c-muted);margin-top:3px}
+.bingo-legend{display:flex;gap:14px;flex-wrap:wrap;margin:15px 0 8px}
+.bingo-legend span{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--c-muted)}
+.bingo-legend i{width:11px;height:11px;border-radius:3px;background:#f7f9fb;border:1px solid #dce5ec}
+.bingo-legend i.mine{background:var(--c-green);border-color:var(--c-green)}
+.bingo-legend i.blocked{background:#e8edf1;border-color:#cbd5df}
+.bingo-number-board{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.bingo-number-board .bingo-number{min-height:37px;display:flex;align-items:center;justify-content:center;gap:2px;font-size:10px;transition:background .15s,border-color .15s,transform .15s}
+.bingo-number-board .bingo-number:not(:disabled):hover{transform:translateY(-2px);border-color:var(--c-blue)}
+.bingo-number-board .bingo-number.chosen{background:var(--c-green);border-color:var(--c-green);color:white}
+.bingo-number-board .bingo-number.confirmed{background:#eaf4dc;border-color:#b5d28c;color:#46691e;cursor:default}
+.bingo-number-board .bingo-number.unavailable{background:#e9edf1;border-color:#d4dce3;color:#83909b;cursor:not-allowed;opacity:1}
+.bingo-selected-list{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bingo-selected-list button{border:1px solid #c9ddb0;background:#eff6e6;color:#4c741d;border-radius:5px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer}
+.bingo-summary-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--c-line);font-size:10px;color:var(--c-muted)}
+.bingo-summary-row b{color:var(--c-navy)}
+.bingo-extra{border-top:1px solid var(--c-line);margin-top:16px;padding-top:12px}
+.bingo-extra h3{font-size:12px;color:var(--c-navy);margin:0 0 6px}
+.bingo-extra p{font-size:10px;line-height:1.6;color:var(--c-muted);white-space:pre-line;margin:0}
+.bingo-confirmed-note{display:flex;gap:7px;align-items:flex-start;margin-top:14px;color:#527d1d;font-size:9px;line-height:1.5}
+.bingo-confirmed-note svg{flex:none}
+@media(max-width:900px){.bingo-catalog{grid-template-columns:1fr}.bingo-list-card{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:760px){.bingo-list-card{grid-template-columns:1fr}.bingo-cover{height:165px;min-height:0}.bingo-detail-banner{grid-template-columns:1fr;gap:0}.bingo-detail-banner>img{height:170px}.bingo-detail-banner>div{padding:17px}.bingo-number-board{grid-template-columns:repeat(5,minmax(0,1fr))}.bingo-live-stats>div{padding:10px}.bingo-live-stats b{font-size:17px}}
