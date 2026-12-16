@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import { DM_Sans } from 'next/font/google';
 import { Footer } from '@/presentation/components/layout/Footer';
 import { Header } from '@/presentation/components/layout/Header';
+import { ToastProvider } from '@/presentation/providers/ToastProvider';
 import '@/presentation/styles/globals.css';
 import '@/presentation/styles/campaign.css';
+import '@/presentation/styles/modules.css';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -26,11 +28,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={dmSans.variable}>
       <body>
-        <div className="campaign-app">
-          <Header />
-          <main className="campaign-main">{children}</main>
-          <Footer />
-        </div>
+        <ToastProvider>
+          <div className="campaign-app">
+            <Header />
+            <main className="campaign-main">{children}</main>
+            <Footer />
+          </div>
+        </ToastProvider>
       </body>
     </html>
   );

@@ -19,6 +19,7 @@ export class SubmitBingoParticipationUseCase {
 
     const participation = createParticipation({
       type: 'bingo',
+      campaignId: session.id,
       campaignName: session.name,
       participantName: participant.name.trim(),
       email: participant.email.trim(),

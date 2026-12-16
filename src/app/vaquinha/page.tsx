@@ -1,5 +1,5 @@
-import { FundraisingView } from '@/presentation/features/fundraising/FundraisingView';
+import { FundraisersView } from '@/presentation/features/fundraising/FundraisersView';
 
 export default function Page() {
-  return <FundraisingView />;
+  return <FundraisersView />;
 }

@@ -1,13 +1,25 @@
+export const DEFAULT_RAFFLE_IMAGE = '/images/rifas/rifa-facil.png';
+export const RAFFLE_MIN_NUMBERS = 2;
+export const RAFFLE_MAX_NUMBERS = 1000;
+
 export interface Raffle {
   id: string;
+  /** Título da rifa. */
   name: string;
   prize: string;
+  /** Informações detalhadas sobre o prêmio. */
+  prizeDetails: string;
   description: string;
   /** Valor por número, em reais. */
   price: number;
   image: string;
   sold: number;
   total: number;
+  /** Data de encerramento (AAAA-MM-DD). */
+  closesAt: string;
+  drawInfo?: string;
+  organizerContact?: string;
+  createdAt: string;
 }
 
 export const soldPercentage = (raffle: Raffle): number =>

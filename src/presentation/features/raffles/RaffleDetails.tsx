@@ -1,23 +1,37 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, CalendarDays, ChevronRight, Info, Phone } from 'lucide-react';
 import { container } from '@/infrastructure/container';
+import { isClosed } from '@/domain/entities/campaign-dates';
 import { isNumberAvailable, listRaffleNumbers, raffleTotalPrice, type Raffle } from '@/domain/entities/raffle';
 import { formatCurrency } from '@/shared/lib/format-currency';
+import { formatDate } from '@/shared/lib/date';
 import { PageHeading } from '@/presentation/components/ui/PageHeading';
+import { DetailSkeleton } from '@/presentation/components/ui/StateViews';
+import { useRaffle } from '@/presentation/hooks/use-raffles';
+import { RaffleNotFound } from './RaffleNotFound';
 import { ParticipantFields } from '@/presentation/components/ui/ParticipantFields';
 import { useCheckout } from '@/presentation/hooks/use-checkout';
 import { useNumberSelection } from '@/presentation/hooks/use-number-selection';
 import { useParticipantForm } from '@/presentation/hooks/use-participant-form';
 
+/** Carrega a rifa pelo id da URL e mostra carregamento / não encontrada. */
+export function RaffleDetailsLoader({ id }: { id: string }) {
+  const { data: raffle, loading } = useRaffle(id);
+  if (loading) return <DetailSkeleton />;
+  if (!raffle) return <RaffleNotFound />;
+  return <RaffleDetails raffle={raffle} />;
+}
+
 export function RaffleDetails({ raffle }: { raffle: Raffle }) {
   const { selected, toggle, isSelected } = useNumberSelection();
   const form = useParticipantForm();
   const checkout = useCheckout();
+  const closed = isClosed(raffle.closesAt);
 
   const numberClass = (n: number) =>
-    !isNumberAvailable(raffle, n) ? 'number unavailable' : isSelected(n) ? 'number selected' : 'number';
+    !isNumberAvailable(raffle, n) || closed ? 'number unavailable' : isSelected(n) ? 'number selected' : 'number';
 
   return (
     <>
@@ -37,8 +51,13 @@ export function RaffleDetails({ raffle }: { raffle: Raffle }) {
             <div className="detail-facts">
               <span><b>{formatCurrency(raffle.price)}</b><small>Por número</small></span>
               <span><b>{raffle.total}</b><small>Números disponíveis no modelo</small></span>
-              <span><b>Beneficente</b><small>Finalidade da ação</small></span>
+              <span><b>{formatDate(raffle.closesAt)}</b><small>{closed ? 'Encerrada em' : 'Encerra em'}</small></span>
             </div>
+            <ul className="detail-extra">
+              <li><Info size={14} /><span><b>Sobre o prêmio:</b> {raffle.prizeDetails}</span></li>
+              {raffle.drawInfo && <li><CalendarDays size={14} /><span><b>Sorteio:</b> {raffle.drawInfo}</span></li>}
+              {raffle.organizerContact && <li><Phone size={14} /><span><b>Contato:</b> {raffle.organizerContact}</span></li>}
+            </ul>
           </div>
         </article>
 
@@ -50,7 +69,7 @@ export function RaffleDetails({ raffle }: { raffle: Raffle }) {
               <button
                 key={n}
                 type="button"
-                disabled={!isNumberAvailable(raffle, n)}
+                disabled={!isNumberAvailable(raffle, n) || closed}
                 aria-label={isNumberAvailable(raffle, n) ? `Selecionar número ${n}` : `Número ${n} indisponível no exemplo`}
                 className={numberClass(n)}
                 onClick={() => toggle(n)}
@@ -65,11 +84,13 @@ export function RaffleDetails({ raffle }: { raffle: Raffle }) {
             <b>{formatCurrency(raffleTotalPrice(raffle, selected.length))}</b>
           </div>
 
+          {closed && <div className="inline-alert alert-error" role="alert">Esta rifa foi encerrada e não aceita novas participações.</div>}
+
           <ParticipantFields name={form.name} email={form.email} onNameChange={form.setName} onEmailChange={form.setEmail} />
 
           <button
             className="btn btn-primary full"
-            disabled={selected.length === 0 || !form.isValid}
+            disabled={closed || selected.length === 0 || !form.isValid}
             onClick={() => checkout(() => container.submitRaffleParticipation.execute({ raffle, numbers: selected, participant: form.participant }))}
           >
             Continuar para pagamento <ChevronRight size={16} />

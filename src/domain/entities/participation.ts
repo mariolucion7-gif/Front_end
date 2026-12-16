@@ -9,6 +9,8 @@ export const participationTypeLabel: Record<ParticipationType, string> = {
 
 export interface Participation {
   type: ParticipationType;
+  /** Id da rifa, vaquinha ou sessão de bingo escolhida. */
+  campaignId: string;
   campaignName: string;
   participantName: string;
   email: string;
