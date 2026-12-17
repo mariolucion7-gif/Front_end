@@ -21,7 +21,7 @@ export function PaymentView() {
   }, []);
 
   const { data: campaign } = useQuery(
-    async () => (participation ? container.getCampaignSummary.execute(participation) : null),
+    async () => (participation),
     [participation],
   );
 
@@ -57,7 +57,7 @@ export function PaymentView() {
         description="Confira o resumo da sua participação e as orientações para concluir."
       />
       <div className="payment-layout">
-        {participation !== undefined && <OrderSummary participation={participation} campaign={campaign} />}
+        {participation !== undefined && <OrderSummary participation={participation} />}
         <PixCard state={pix} canPay={Boolean(participation)} onGenerate={generate} onCopy={copy} />
       </div>
     </>

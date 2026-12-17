@@ -6,6 +6,7 @@ import { ToastProvider } from '@/presentation/providers/ToastProvider';
 import '@/presentation/styles/globals.css';
 import '@/presentation/styles/campaign.css';
 import '@/presentation/styles/modules.css';
+import { SwrProvider } from '@/presentation/providers/swr-provider';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -24,17 +25,23 @@ export const viewport: Viewport = {
   themeColor: '#102b55',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="pt-BR" className={dmSans.variable}>
       <body>
-        <ToastProvider>
-          <div className="campaign-app">
-            <Header />
-            <main className="campaign-main">{children}</main>
-            <Footer />
-          </div>
-        </ToastProvider>
+        <SwrProvider>
+          <ToastProvider>
+            <div className="campaign-app">
+              <Header />
+              <main className="campaign-main">{children}</main>
+              <Footer />
+            </div>
+          </ToastProvider>
+        </SwrProvider>
       </body>
     </html>
   );

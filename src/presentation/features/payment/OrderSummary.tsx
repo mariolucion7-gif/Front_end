@@ -1,11 +1,10 @@
-import Link from 'next/link';
-import { CreditCard } from 'lucide-react';
 import type { CampaignSummary } from '@/domain/entities/campaign-summary';
 import { participationTypeLabel, type Participation } from '@/domain/entities/participation';
 import { formatCurrency } from '@/shared/lib/format-currency';
-import { CampaignCard } from './CampaignCard';
+import { CreditCard } from 'lucide-react';
+import Link from 'next/link';
 
-export function OrderSummary({ participation, campaign }: { participation: Participation | null; campaign?: CampaignSummary | null }) {
+export function OrderSummary({ participation }: { participation: Participation | null; campaign?: CampaignSummary | null }) {
   return (
     <section className="payment-summary">
       <div className="payment-heading">
@@ -18,7 +17,6 @@ export function OrderSummary({ participation, campaign }: { participation: Parti
 
       {participation ? (
         <>
-          {campaign && <CampaignCard campaign={campaign} />}
           <div className="summary-line"><span>Tipo de participação</span><b>{participationTypeLabel[participation.type]}</b></div>
           <div className="summary-line"><span>Campanha</span><b>{participation.campaignName}</b></div>
           {participation.participantName && <div className="summary-line"><span>Participante</span><b>{participation.participantName}</b></div>}
